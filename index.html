@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shantel Ivits | Titanic Game">
+    <title>Titanic Word Game</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon_io/favicon-16x16.png">
+
+    <!-- JavaScript -->
+    <script src="scripts/jquery-4.0.0.min.js" defer></script>
+    <script src="scripts/word-deck.js" defer></script>
+    <script src="scripts/my-word.js" defer></script>
+    <script src="scripts/letter-guessing.js" defer></script>
+
+</head>
+
+<body>
+<div id="wrapper">
+  
+<main>
+<div class="gridboxed">
+
+    <section class = "intro">
+        <h1>TITANIC WORD GAME</h1>
+    </section>
+
+    <section class="part-a">
+
+            <div class="main-slide">
+                <img src="images/intro.png" alt="Titanic" id="intro-titanic" class="main-slide-img">
+                <img class="main-slide-img hidden" src="images/titanic/0titanic.png" alt="Titanic" id="titanic">
+            </div>
+            <button id="start-animation-btn">LET'S PLAY</button>
+    </section>
+
+<section class="part-b hidden">
+    <div class="start-stop-box">
+        <button id="reset-btn">PLAY AGAIN</button>
+    </div>
+        <div class="box request-animation-frame" id="game-box">
+            
+                <div class="word-container"></div>
+                <div class="hint-container">
+                    <p id="hint-text"></p>
+                </div>
+
+        </div>
+
+</section>  
+
+<section class="part-c hidden">
+
+    <h2>SELECT A LETTER</h2> 
+
+    <div class="key-row">
+        <button class="letter-btn" id="a-key" aria-label="a">A</button>
+        <button class="letter-btn" id="b-key" aria-label="b">B</button>
+        <button class="letter-btn" id="c-key" aria-label="c">C</button>
+        <button class="letter-btn" id="d-key" aria-label="d">D</button>
+        <button class="letter-btn" id="e-key" aria-label="e">E</button>
+        <button class="letter-btn" id="f-key" aria-label="f">F</button>
+        <button class="letter-btn" id="g-key" aria-label="g">G</button>
+        <button class="letter-btn" id="h-key" aria-label="h">H</button>
+        <button class="letter-btn" id="i-key" aria-label="i">I</button>
+        <button class="letter-btn" id="j-key" aria-label="j">J</button>
+        <button class="letter-btn" id="k-key" aria-label="k">K</button>
+        <button class="letter-btn" id="l-key" aria-label="l">L</button>
+        <button class="letter-btn" id="m-key" aria-label="m">M</button>
+        <button class="letter-btn" id="n-key" aria-label="n">N</button>
+        <button class="letter-btn" id="o-key" aria-label="o">O</button>
+        <button class="letter-btn" id="p-key" aria-label="p">P</button>
+        <button class="letter-btn" id="q-key" aria-label="q">Q</button>
+        <button class="letter-btn" id="r-key" aria-label="r">R</button>
+        <button class="letter-btn" id="s-key" aria-label="s">S</button>
+        <button class="letter-btn" id="t-key" aria-label="t">T</button>
+        <button class="letter-btn" id="u-key" aria-label="u">U</button>
+        <button class="letter-btn" id="v-key" aria-label="v">V</button>
+        <button class="letter-btn" id="w-key" aria-label="w">W</button>
+        <button class="letter-btn" id="x-key" aria-label="x">X</button>
+        <button class="letter-btn" id="y-key" aria-label="y">Y</button>
+        <button class="letter-btn" id="z-key" aria-label="z">Z</button>
+    </div>
+
+    <div>
+        <p class="incorrect-guesses">Incorrect Guesses: 0 / 6</p>
+    </div>
+  
+</section>
+
+</div> <!-- End of gridboxed -->
+</main>
+
+    <footer>
+        <p>COMP 2132: Final Project</p>
+        <p>&copy; 2026 Shantel Ivits</p>
+        <p><a href="https://shantelivits.ca">shantelivits.ca</a></p>
+    </footer>
+
+    </div> <!-- End of wrapper -->
+    <audio id="correct-sound" src="audio/correct.mp3"></audio>
+    <audio id="incorrect-sound" src="audio/incorrect.mp3"></audio>
+    <audio id="winner-sound" src="audio/winner.mp3"></audio>
+    <audio id="loser-sound" src="audio/loser.mp3"></audio>
+
+    <section id="win-popup">
+        <div>
+            <img src="images/newspaper/safe.jpg" alt="'Titanic saved' newspaper image">
+            <h2>You win!</h2>
+            <h2>Titanic is saved!</h2>
+            <button class="close-popup-btn">CLOSE</button>
+        </div>
+    </section>
+
+
+    <section id="lose-popup">
+        <div>
+            <img src="images/newspaper/titanic-sinks.jpg" alt="Titanic sank newspaper image">
+            <h2>Titanic sank!</h2>
+            <h2>You lose.</h2>
+            <button class="close-popup-btn">CLOSE</button>
+        </div>
+    </section>
+
+</body>
+</html>
